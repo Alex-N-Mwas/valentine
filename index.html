@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Valentine 💖</title>
+
+<style>
+    #lockScreen{
+position:fixed;
+width:100%;
+height:100vh;
+background:linear-gradient(-45deg,#ff9ad5,#c77dff,#ff4dd2,#9d4edd);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.lock-container{
+background:rgba(0,0,0,0.4);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 25px white;
+text-align:center;
+}
+
+.pin-display{
+display:flex;
+justify-content:center;
+margin:20px 0;
+gap:15px;
+}
+
+.dot{
+width:15px;
+height:15px;
+border-radius:50%;
+background:white;
+opacity:0.3;
+transition:0.3s;
+}
+
+.dot.active{
+opacity:1;
+background:pink;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,70px);
+gap:10px;
+justify-content:center;
+}
+
+.keypad button{
+padding:15px;
+border-radius:15px;
+border:none;
+background:linear-gradient(45deg,#ff4dd2,#9d4edd);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.keypad button:hover{
+transform:scale(1.1);
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-6px);}
+50%{transform:translateX(6px);}
+75%{transform:translateX(-6px);}
+100%{transform:translateX(0);}
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+@keyframes glowMove{
+0%{filter:hue-rotate(0deg);}
+100%{filter:hue-rotate(360deg);}
+}
+
+#loveFrame{
+position:fixed;
+width:200px;
+height:200px;
+z-index:50;
+pointer-events:none;
+opacity:0.9;
+animation:floatAround 6s ease-in-out infinite alternate;
+
+/* ❤️ SMOOTH EMOJI HEART */
+clip-path: path("M110 200 C20 130 0 70 55 45 C85 30 110 55 110 55 C110 55 135 30 165 45 C220 70 200 130 110 200 Z");
+
+
+box-shadow:0 0 20px #ff4dd2,
+           0 0 40px #ff00cc,
+           0 0 60px #9d4edd;
+
+}
+
+#loveFrame img{
+width:100%;
+height:100%;
+object-fit:cover;
+
+}
+
+/* Animate floating motion */
+@keyframes floatAround{
+0%{transform:translate(0px,0px);}
+25%{transform:translate(20px, -15px);}
+50%{transform:translate(-15px, 20px);}
+75%{transform:translate(15px, -10px);}
+100%{transform:translate(0px,0px);}
+}
+
+#loveFrame{animation:
+floatAround 6s ease-in-out infinite alternate,
+heartPulse 2.5s ease-in-out infinite;
+
+}
+
+
+body{
+font-family:'Poppins',sans-serif;
+overflow-x:hidden;
+color:white;
+text-align:center;
+background:black;
+}
+
+/* INTRO */
+#intro{
+position:fixed;
+width:100%;
+height:100vh;
+background:rgb(191, 7, 236);
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+z-index:20;
+}
+
+#intro h1{
+font-size:40px;
+letter-spacing:3px;
+animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+from{text-shadow:0 0 10px pink;}
+to{text-shadow:0 0 25px purple;}
+}
+
+/* MAIN */
+#main{
+display:none;
+min-height:100vh;
+width:100%;
+background:linear-gradient(-45deg,#ff9ad5,#c77dff,#ff4dd2,#9d4edd);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+padding:30px 15px 50px 15px;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.name{
+font-size:28px;
+margin-bottom:15px;
+animation:glow 2s infinite alternate;
+}
+
+/* LETTER */
+#letter{
+max-width:600px;
+margin:15px auto;
+min-height:60px;
+}
+
+/* SLIDESHOW */
+.slideshow{
+width:260px;
+height:320px;
+margin:20px auto;
+position:relative; /* FIXED */
+border-radius:20px;
+overflow:hidden;
+box-shadow:0 0 30px white;
+}
+
+.slideshow img{
+width:100%;
+height:100%;
+object-fit:cover;
+position:absolute;
+top:0;
+left:0;
+opacity:0;
+transition:opacity 1.5s ease;
+}
+
+.slideshow img.active{
+opacity:1;
+}
+
+/* BUTTONS */
+button{
+margin:10px;
+padding:10px 25px;
+border-radius:30px;
+border:none;
+background:linear-gradient(45deg,#ff4dd2,#9d4edd);
+color:white;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+#noBtn{
+position:relative;
+}
+
+/* RING */
+#ring{
+font-size:60px;
+display:none;
+animation:ringPop 0.8s ease forwards;
+margin-top:15px;
+}
+
+@keyframes ringPop{
+from{transform:scale(0);}
+to{transform:scale(1.4);}
+}
+
+/* FLOATING */
+.float{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+/* MOBILE FIX */
+@media(max-width:500px){
+.slideshow{
+width:220px;
+height:280px;
+}
+}
+@keyframes heartPulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.08);}
+100%{transform:scale(1);}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CINEMATIC PIN LOCK -->
+<div id="lockScreen">
+
+  <div class="lock-container">
+    <h2>Enter Our Secret PIN 💜</h2>
+
+    <div class="pin-display">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+
+    <div class="keypad">
+      <button onclick="press(1)">1</button>
+      <button onclick="press(2)">2</button>
+      <button onclick="press(3)">3</button>
+      <button onclick="press(4)">4</button>
+      <button onclick="press(5)">5</button>
+      <button onclick="press(6)">6</button>
+      <button onclick="press(7)">7</button>
+      <button onclick="press(8)">8</button>
+      <button onclick="press(9)">9</button>
+      <button onclick="clearPin()">⌫</button>
+      <button onclick="press(0)">0</button>
+      <button onclick="unlockPin()">✔</button>
+    </div>
+  </div>
+
+</div>
+<!-- Floating Love Frame with Your Pic -->
+<div id="loveFrame">
+  <img src="yourpic.png" alt="My Love" />
+</div>
+
+<div id="intro">
+<h1>💜 Valentines for My love ❤️</h1>
+<button onclick="startMovie()">Start 💖</button>
+</div>
+
+<div id="main">
+
+<h2 class="name">For My Beautiful Queen 💜</h2>
+
+<p id="letter"></p>
+
+<div class="slideshow">
+<img src="her1.png" class="active">
+<img src="her2.jpg">
+<img src="her3.jpg">
+</div>
+
+<p id="days"></p>
+
+<h2>Will You Be Mine Forever? 💍</h2>
+<button onclick="yesLove()">YES 💖</button>
+<button id="noBtn" onclick="moveNo()">NO 😈</button>
+
+<div id="ring">💍</div>
+
+</div>
+
+<audio id="music" src="love.mp3" loop></audio>
+
+<script>
+let enteredPin="";
+let correctPin="2022"; // 🔥 CHANGE PIN HERE
+
+function press(num){
+if(enteredPin.length<4){
+enteredPin+=num;
+updateDots();
+}
+}
+
+function clearPin(){
+enteredPin=enteredPin.slice(0,-1);
+updateDots();
+}
+
+function updateDots(){
+let dots=document.querySelectorAll(".dot");
+dots.forEach((dot,index)=>{
+dot.classList.toggle("active",index<enteredPin.length);
+});
+}
+
+function unlockPin(){
+if(enteredPin===correctPin){
+document.getElementById("lockScreen").style.opacity="0";
+setTimeout(()=>{
+document.getElementById("lockScreen").style.display="none";
+},500);
+}else{
+let container=document.querySelector(".lock-container");
+container.style.animation="shake 0.4s";
+setTimeout(()=>{container.style.animation=""},400);
+enteredPin="";
+updateDots();
+}
+}
+
+function startMovie(){
+document.getElementById("intro").style.display="none";
+document.getElementById("main").style.display="block";
+
+/* SAFER MUSIC PLAY */
+let music=document.getElementById("music");
+music.play().catch(()=>{});
+
+startFloating();
+typeLetter();
+countDays();
+startSlideshow();
+}
+
+/* TYPEWRITER */
+let text="😶‍🌫️Will you be my Valentine and make this February sweeter with your smile, laughter, and a little love always so ya? 🥹❤️ From the moment I met you, my heart chose you. Every day with you feels like magic. You are my happiness, my peace, my forever 💖💜";
+let i=0;
+
+function typeLetter(){
+if(i<text.length){
+document.getElementById("letter").innerHTML+=text.charAt(i);
+i++;
+setTimeout(typeLetter,35);
+}
+}
+
+/* COUNT DAYS */
+function countDays(){
+let start=new Date("2022-12-31"); // CHANGE DATE
+let now=new Date();
+let diff=Math.floor((now-start)/(1000*60*60*24));
+document.getElementById("days").innerHTML=
+"We have loved each other for 💕 "+diff+" days 💕";
+}
+
+/* FLOATING */
+function startFloating(){
+for(let i=0;i<40;i++){
+let el=document.createElement("div");
+el.className="float";
+el.innerHTML=Math.random()>0.5?"💖":"🌸";
+el.style.left=Math.random()*100+"vw";
+el.style.animationDuration=(Math.random()*6+4)+"s";
+document.body.appendChild(el);
+}
+}
+
+/* SLIDESHOW FIXED */
+function startSlideshow(){
+let slides=document.querySelectorAll(".slideshow img");
+let index=0;
+
+setInterval(()=>{
+slides[index].classList.remove("active");
+index=(index+1)%slides.length;
+slides[index].classList.add("active");
+},3000);
+}
+
+/* NO BUTTON RUN */
+function moveNo(){
+let btn=document.getElementById("noBtn");
+btn.style.position="absolute";
+btn.style.left=Math.random()*70+"vw";
+btn.style.top=Math.random()*70+"vh";
+}
+
+/* YES */
+function yesLove(){
+document.getElementById("ring").style.display="block";
+
+for(let i=0;i<150;i++){
+let heart=document.createElement("div");
+heart.innerHTML="💖";
+heart.style.position="fixed";
+heart.style.left=Math.random()*100+"vw";
+heart.style.top=Math.random()*100+"vh";
+heart.style.pointerEvents="none";
+document.body.appendChild(heart);
+}
+
+alert("FOREVER WITH YOU 💍💜");
+}
+function moveLoveFrame(){
+  const frame = document.getElementById("loveFrame");
+  setInterval(()=>{
+    let x = Math.random() * (window.innerWidth - 200);
+    let y = Math.random() * (window.innerHeight - 250);
+    frame.style.left = x + "px";
+    frame.style.top = y + "px";
+  }, 5000); // moves every 5s
+}
+
+// Start moving when main is visible
+document.addEventListener("DOMContentLoaded", ()=>{
+  // or call this after unlock if using PIN lock
+  setTimeout(moveLoveFrame, 1000);
+});
+
+</script>
+
+</body>
+</html>
